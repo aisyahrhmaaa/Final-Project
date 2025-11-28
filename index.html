@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Velora Hotel - Homepage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS: styling + responsive layout -->
+    <link href="Poppins" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- JS: interaksi DOM (navigasi, tombol, dsb.) -->
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <!-- Wrapper utama (sidebar + konten) -->
+    <div class="app">
+      <!-- Navigasi antar halaman (multi page) -->
+      <aside class="sidebar collapsed">
+        <button class="menu-toggle">☰</button>
+        <div class="logo">
+          <span>Velora</span>
+          <span>Hotel</span>
+        </div>
+
+        <div class="nav-label">Menu</div>
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Homepage</a>
+            </li>
+            <li class="nav-item">
+              <a href="choose-room.html" class="nav-link">Choose Room</a>
+            </li>
+            <li class="nav-item">
+              <a href="payment.html" class="nav-link">Payment</a>
+            </li>
+            <li class="nav-item">
+              <a href="booking-history.html" class="nav-link"
+                >Booking History</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="profile.html" class="nav-link">My Profile</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          &copy; 2025 Velora Hotel. All rights reserved.
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <!-- HEADER: bagian semantik atas halaman -->
+        <header class="page-header page-header--hero">
+          <div class="page-header-bg"></div>
+          <div class="page-header-overlay"></div>
+          <div class="page-header-inner">
+            <div class="page-kicker">Welcome to Velora Hotel</div>
+            <h1 class="page-title">
+              <span>Your Best</span>
+              <span>Hotel!</span>
+            </h1>
+            <p class="page-subtitle">
+              Enjoy a cozy stay in the heart of the city with warm service and
+              modern facilities.
+            </p>
+            <p class="greeting">
+              Logged in as <strong id="greeting-name">Guest</strong>
+            </p>
+          </div>
+        </header>
+
+        <!-- MAIN: konten utama halaman -->
+        <main class="page-content">
+          <section>
+            <div class="section-title">
+              <div>Available Room</div>
+              <!-- Tombol interaktif ke halaman room (DOM + navigasi) -->
+              <button id="cta-choose-room" class="btn btn-outline">
+                Choose more rooms
+              </button>
+            </div>
+
+            <div class="room-grid">
+              <!-- Kartu kamar, tombol Book Now diproses lewat JS -->
+              <article class="card-room">
+                <div class="card-room-img">
+                  <img
+                    src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                    alt="Warmy Room"
+                  />
+                </div>
+                <div class="badge-price">$30</div>
+                <div class="card-room-body">
+                  <h2 class="card-room-title">Warmy Room</h2>
+                  <p class="card-room-desc">
+                    Cozy room for solo travelers with all basic amenities and
+                    warm ambience.
+                  </p>
+                  <button
+                    class="btn btn-primary btn-book-room"
+                    data-room-name="Warmy Room"
+                    data-room-price="30"
+                    data-room-desc="Cozy room for solo travelers"
+                  >
+                    Book Now
+                  </button>
+                </div>
+              </article>
+
+              <article class="card-room">
+                <div class="card-room-img">
+                  <img
+                    src="https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                    alt="Midnight Room"
+                  />
+                </div>
+                <div class="badge-price">$90</div>
+                <div class="card-room-body">
+                  <h2 class="card-room-title">Midnight Room</h2>
+                  <p class="card-room-desc">
+                    Comfortable room perfect for couples with a stunning night
+                    view of the city.
+                  </p>
+                  <button
+                    class="btn btn-primary btn-book-room"
+                    data-room-name="Midnight Room"
+                    data-room-price="90"
+                    data-room-desc="Perfect for couples with city night view"
+                  >
+                    Book Now
+                  </button>
+                </div>
+              </article>
+
+              <article class="card-room">
+                <div class="card-room-img">
+                  <img
+                    src="https://palaholidays.com/data/uploads/hotels/pine-spring-srinagar.jpg"
+                    alt="Spring Room"
+                  />
+                </div>
+                <div class="badge-price">$55</div>
+                <div class="card-room-body">
+                  <h2 class="card-room-title">Spring Room</h2>
+                  <p class="card-room-desc">
+                    Bright and refreshing room suitable for small families or
+                    friends.
+                  </p>
+                  <button
+                    class="btn btn-primary btn-book-room"
+                    data-room-name="Spring Room"
+                    data-room-price="55"
+                    data-room-desc="Bright room for families or friends"
+                  >
+                    Book Now
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section>
+            <p class="text-muted">
+              Tip: click <strong>Book Now</strong> on any room to directly go to
+              the payment page.
+            </p>
+          </section>
+        </main>
+
+        <!-- FOOTER: bagian semantik bawah halaman -->
+        <footer>
+          Designed for Front-End Assignment &mdash; Velora Hotel UI Demo.
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

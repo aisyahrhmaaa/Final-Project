@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Velora Hotel - Payment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS: styling + responsive layout -->
+    <link href="Poppins" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- JS: interaksi DOM (payment, summary, tombol) -->
+    <script src="main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Wrapper: navigasi + konten -->
+    <div class="app" id="payment-page">
+      <!-- Navigasi antar halaman (multi page) -->
+      <aside class="sidebar collapsed">
+        <button class="menu-toggle">☰</button>
+        <div class="logo">
+          <span>Velora</span>
+          <span>Hotel</span>
+        </div>
+
+        <div class="nav-label">Menu</div>
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Homepage</a>
+            </li>
+            <li class="nav-item">
+              <a href="choose-room.html" class="nav-link">Choose Room</a>
+            </li>
+            <li class="nav-item">
+              <a href="payment.html" class="nav-link">Payment</a>
+            </li>
+            <li class="nav-item">
+              <a href="booking-history.html" class="nav-link"
+                >Booking History</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="profile.html" class="nav-link">My Profile</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          &copy; 2025 Velora Hotel. All rights reserved.
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <!-- HEADER: struktur semantik -->
+        <header class="page-header page-header-simple">
+          <div class="page-header-inner">
+            <div class="page-kicker">Step 2</div>
+            <h1 class="page-title">
+              <span>Booking</span>
+              <span>Payment</span>
+            </h1>
+            <p class="greeting">
+              Logged in as <strong id="greeting-name">Guest</strong>
+            </p>
+          </div>
+        </header>
+
+        <!-- MAIN: konten utama halaman -->
+        <main class="page-content">
+          <section>
+            <div class="section-title">
+              <div>Booking Details</div>
+              <span><span class="chip">Step 2 of 3</span></span>
+            </div>
+
+            <!-- Form interaktif (DOM akan isi summary & validasi) -->
+            <form class="card-panel">
+              <div class="form-row">
+                <label class="form-label" for="checkin-date"
+                  >Check In Date</label
+                >
+                <div class="input-field">
+                  <input type="date" id="checkin-date" />
+                  <span class="input-field-icon">📅</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label class="form-label" for="checkout-date"
+                  >Check Out Date</label
+                >
+                <div class="input-field">
+                  <input type="date" id="checkout-date" />
+                  <span class="input-field-icon">📅</span>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-label">Payment Methods</div>
+
+                <!-- interaksi DOM: radio + highlight -->
+                <div class="payment-options">
+                  <label class="payment-option">
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value="Bank Transfer"
+                    />
+                    <span>Bank Transfer (BNI/BRI/Mandiri)</span>
+                  </label>
+
+                  <label class="payment-option">
+                    <input
+                      type="radio"
+                      name="payment-method"
+                      value="Credit Card"
+                    />
+                    <span>Visa / Mastercard / AmEx</span>
+                  </label>
+
+                  <label class="payment-option">
+                    <input type="radio" name="payment-method" value="QRIS" />
+                    <span>QRIS</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-label">Booking Summary</div>
+
+                <!-- Summary diisi oleh JavaScript -->
+                <div class="summary-box">
+                  <div class="summary-row">
+                    <span>Room</span>
+                    <strong id="summary-room-name">-</strong>
+                  </div>
+
+                  <div class="summary-row">
+                    <span>Price per Night</span>
+                    <strong id="summary-room-price">-</strong>
+                  </div>
+
+                  <div class="summary-row">
+                    <span>Total Nights</span>
+                    <strong id="summary-nights">-</strong>
+                  </div>
+
+                  <div class="summary-row">
+                    <span>Total Price</span>
+                    <strong id="summary-total">-</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="payment-actions">
+                <button
+                  id="btn-confirm-booking"
+                  class="btn btn-primary btn-lg"
+                  type="submit"
+                >
+                  Confirm Booking
+                </button>
+
+                <button
+                  id="btn-cancel-booking"
+                  class="btn btn-outline btn-lg"
+                  type="button"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section>
+            <p class="text-muted">
+              Your booking will automatically appear in the
+              <strong>Booking History</strong> after confirmation.
+            </p>
+          </section>
+        </main>
+
+        <!-- FOOTER: bagian semantik bawah -->
+        <footer>Step 2 — Choose dates and payment method.</footer>
+      </div>
+    </div>
+  </body>
+</html>

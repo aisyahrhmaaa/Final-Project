@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Velora Hotel - Choose Room</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS untuk styling + responsive -->
+    <link href="Poppins" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- JS untuk interaksi DOM -->
+    <script src="main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Struktur utama aplikasi (navigasi + konten) -->
+    <div class="app">
+      <!-- Navigasi antar halaman -->
+      <aside class="sidebar collapsed">
+        <button class="menu-toggle">☰</button>
+
+        <div class="logo">
+          <span>Velora</span>
+          <span>Hotel</span>
+        </div>
+
+        <div class="nav-label">Menu</div>
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Homepage</a>
+            </li>
+            <li class="nav-item">
+              <a href="choose-room.html" class="nav-link">Choose Room</a>
+            </li>
+            <li class="nav-item">
+              <a href="payment.html" class="nav-link">Payment</a>
+            </li>
+            <li class="nav-item">
+              <a href="booking-history.html" class="nav-link"
+                >Booking History</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="profile.html" class="nav-link">My Profile</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          &copy; 2025 Velora Hotel. All rights reserved.
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <!-- HEADER (semantik) -->
+        <header class="page-header page-header-simple">
+          <div class="page-header-inner">
+            <div class="page-kicker">Step 1</div>
+            <h1 class="page-title">
+              <span>Choose</span>
+              <span>Your Room</span>
+            </h1>
+            <p class="greeting">
+              Logged in as <strong id="greeting-name">Guest</strong>
+            </p>
+          </div>
+        </header>
+
+        <!-- MAIN (konten utama) -->
+        <main class="page-content">
+          <!-- Section daftar kamar -->
+          <section>
+            <div class="section-title">
+              <div>All Rooms</div>
+              <span><span class="chip">Step 1 of 3</span></span>
+            </div>
+
+            <div class="room-grid">
+              <!-- Kartu kamar (memakai DOM saat tombol diklik) -->
+              <article class="card-room">
+                <div class="card-room-img">
+                  <img
+                    src="https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                    alt="Warmy Room"
+                  />
+                </div>
+                <div class="badge-price">$30</div>
+
+                <div class="card-room-body">
+                  <h2 class="card-room-title">Warmy Room</h2>
+                  <p class="card-room-desc">
+                    Single bed • Free Wi-Fi • Breakfast included • City view.
+                  </p>
+
+                  <!-- tombol pakai JS DOM -->
+                  <button
+                    class="btn btn-primary btn-book-room"
+                    data-room-name="Warmy Room"
+                    data-room-price="30"
+                    data-room-desc="Single bed with breakfast and city view"
+                  >
+                    Book This Room
+                  </button>
+                </div>
+              </article>
+
+              <article class="card-room">
+                <div class="card-room-img">
+                  <img
+                    src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/550755304.jpg?k=72ea388bae1358324d221432ab6155174a5ba6ed3faa484c8e7b4e33e99fb845&o="
+                    alt="Midnight Room"
+                  />
+                </div>
+                <div class="badge-price">$90</div>
+
+                <div class="card-room-body">
+                  <h2 class="card-room-title">Midnight Room</h2>
+                  <p class="card-room-desc">
+                    King bed • Bathtub • Balcony • Romantic lighting • High
+                    floor.
+                  </p>
+
+                  <!-- DOM interactivity -->
+                  <button
+                    class="btn btn-primary btn-book-room"
+                    data-room-name="Midnight Room"
+                    data-room-price="90"
+                    data-room-desc="King bed with balcony and night view"
+                  >
+                    Book This Room
+                  </button>
+                </div>
+              </article>
+
+              <article class="card-room">
+                <div class="card-room-img">
+                  <img
+                    src="https://i0.wp.com/archeyes.com/wp-content/uploads/2024/02/26-Mu-Feng-Yue-Hot-Spring-Hotel-by-Studio-a.jpg?ssl=1"
+                    alt="Spring Room"
+                  />
+                </div>
+                <div class="badge-price">$55</div>
+
+                <div class="card-room-body">
+                  <h2 class="card-room-title">Spring Room</h2>
+                  <p class="card-room-desc">
+                    Twin bed • Large window • Soft pastel décor • Perfect for
+                    friends.
+                  </p>
+
+                  <!-- tombol dengan data atribut -->
+                  <button
+                    class="btn btn-primary btn-book-room"
+                    data-room-name="Spring Room"
+                    data-room-price="55"
+                    data-room-desc="Twin bed with bright interior"
+                  >
+                    Book This Room
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section>
+            <p class="text-muted">
+              After choosing the room, you will be redirected automatically to
+              the <strong>Payment</strong> page.
+            </p>
+          </section>
+        </main>
+
+        <!-- FOOTER (semantik) -->
+        <footer>
+          Step 1 — Choose the room you like, then continue to payment.
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

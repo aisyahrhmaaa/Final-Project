@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Velora Hotel - Booking History</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CSS untuk styling & responsive -->
+    <link href="Poppins" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- JS untuk DOM interactivity -->
+    <script src="main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Struktur utama aplikasi -->
+    <div class="app" id="booking-history-page">
+      <!-- Navigasi antar halaman -->
+      <aside class="sidebar collapsed">
+        <button class="menu-toggle">☰</button>
+        <div class="logo">
+          <span>Velora</span>
+          <span>Hotel</span>
+        </div>
+
+        <div class="nav-label">Menu</div>
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Homepage</a>
+            </li>
+            <li class="nav-item">
+              <a href="choose-room.html" class="nav-link">Choose Room</a>
+            </li>
+            <li class="nav-item">
+              <a href="payment.html" class="nav-link">Payment</a>
+            </li>
+            <li class="nav-item">
+              <a href="booking-history.html" class="nav-link"
+                >Booking History</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="profile.html" class="nav-link">My Profile</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          &copy; 2025 Velora Hotel. All rights reserved.
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <!-- HEADER: bagian semantik -->
+        <header class="page-header page-header-simple">
+          <div class="page-header-inner">
+            <div class="page-kicker">Step 3</div>
+            <h1 class="page-title">
+              <span>Booking</span>
+              <span>History</span>
+            </h1>
+            <p class="greeting">
+              Logged in as <strong id="greeting-name">Guest</strong>
+            </p>
+          </div>
+        </header>
+
+        <!-- MAIN: konten utama halaman -->
+        <main class="page-content">
+          <section>
+            <div class="section-title">
+              <div>Your Past Bookings</div>
+
+              <!-- Tombol interaktif (DOM) -->
+              <button id="btn-clear-history" class="btn btn-outline">
+                Clear History
+              </button>
+            </div>
+
+            <div id="booking-empty-state" class="empty-state">
+              No bookings yet. Start by choosing a room on the
+              <strong>Choose Room</strong> page.
+            </div>
+
+            <div class="table-wrapper">
+              <table class="booking-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Room</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Nights</th>
+                    <th>Price / Night</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                  </tr>
+                </thead>
+                <!-- DOM akan isi data booking -->
+                <tbody id="booking-table-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section>
+            <p class="text-muted">
+              Note: All data here is stored locally in your browser using
+              <strong>localStorage</strong> for this demo project.
+            </p>
+          </section>
+        </main>
+
+        <!-- FOOTER: bagian semantik -->
+        <footer>Step 3 — Review all your bookings in one place.</footer>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Velora Hotel - My Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS: styling + responsive layout -->
+    <link href="Poppins" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- JS: interaksi DOM (form, update summary, dsb.) -->
+    <script src="main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Wrapper utama (sidebar + konten) -->
+    <div class="app" id="profile-page">
+      <!-- Navigasi antar halaman (multi page) -->
+      <aside class="sidebar collapsed">
+        <button class="menu-toggle">☰</button>
+
+        <div class="logo">
+          <span>Velora</span>
+          <span>Hotel</span>
+        </div>
+
+        <div class="nav-label">Menu</div>
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Homepage</a>
+            </li>
+            <li class="nav-item">
+              <a href="choose-room.html" class="nav-link">Choose Room</a>
+            </li>
+            <li class="nav-item">
+              <a href="payment.html" class="nav-link">Payment</a>
+            </li>
+            <li class="nav-item">
+              <a href="booking-history.html" class="nav-link"
+                >Booking History</a
+              >
+            </li>
+            <li class="nav-item">
+              <a href="profile.html" class="nav-link">My Profile</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+          &copy; 2025 Velora Hotel. All rights reserved.
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <!-- HEADER: struktur semantik -->
+        <header class="page-header page-header-simple">
+          <div class="page-header-inner">
+            <div class="page-kicker">Your Account</div>
+            <h1 class="page-title">
+              <span>My</span>
+              <span>Profile</span>
+            </h1>
+            <p class="greeting">
+              Logged in as <strong id="greeting-name">Guest</strong>
+            </p>
+          </div>
+        </header>
+
+        <!-- MAIN: konten utama halaman -->
+        <main class="page-content">
+          <section>
+            <div class="section-title">
+              <div>Profile Information</div>
+            </div>
+
+            <div class="profile-layout">
+              <!-- Form interaktif untuk update profil -->
+              <article class="profile-card">
+                <h2>Edit Profile</h2>
+
+                <!-- DOM akan menangani submit form -->
+                <form id="profile-form">
+                  <div class="form-row">
+                    <label class="form-label" for="profile-name"
+                      >Full Name</label
+                    >
+                    <div class="input-field">
+                      <input
+                        type="text"
+                        id="profile-name"
+                        placeholder="Your full name"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <label class="form-label" for="profile-email">Email</label>
+                    <div class="input-field">
+                      <input
+                        type="email"
+                        id="profile-email"
+                        placeholder="you@example.com"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-row-inline">
+                    <div class="form-row">
+                      <label class="form-label" for="profile-phone"
+                        >Phone</label
+                      >
+                      <div class="input-field">
+                        <input
+                          type="tel"
+                          id="profile-phone"
+                          placeholder="+62 xxx xxxx"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="form-row">
+                      <label class="form-label" for="profile-city">City</label>
+                      <div class="input-field">
+                        <input
+                          type="text"
+                          id="profile-city"
+                          placeholder="Your city"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <button class="btn btn-primary" type="submit">
+                    Save Profile
+                  </button>
+                </form>
+              </article>
+
+              <!-- Ringkasan profil (di-update via DOM) -->
+              <aside class="profile-summary-card">
+                <h2>Profile Summary</h2>
+
+                <div class="profile-summary">
+                  <div class="profile-summary-row">
+                    <strong>Name:</strong>
+                    <div id="summary-name">-</div>
+                  </div>
+
+                  <div class="profile-summary-row">
+                    <strong>Email:</strong>
+                    <div id="summary-email">-</div>
+                  </div>
+
+                  <div class="profile-summary-row">
+                    <strong>Phone:</strong>
+                    <div id="summary-phone">-</div>
+                  </div>
+
+                  <div class="profile-summary-row">
+                    <strong>City:</strong>
+                    <div id="summary-city">-</div>
+                  </div>
+
+                  <p class="text-muted">
+                    This information is used to autofill your bookings. All data
+                    is stored locally.
+                  </p>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </main>
+
+        <!-- FOOTER: bagian semantik bawah -->
+        <footer>Update your information to personalize your stay.</footer>
+      </div>
+    </div>
+  </body>
+</html>
